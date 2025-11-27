@@ -1,0 +1,55 @@
+# Inges — Portfolio (inges-portfolio)
+
+This repository holds a ready-to-deploy static portfolio for Inges (Freelance.com: @inges0). It includes:
+- docs/index.html — the site homepage
+- docs/styles.css — styles
+- docs/case-study-1.html — example case study page
+- scripts/freelance-webhook-handler.js — optional webhook handler (Express)
+- package.json — for webhook service
+- .github/workflows/gh-pages.yml — optional GitHub Action to publish docs/ to GitHub Pages
+- render.yaml — Render service template (static site + optional webhook service)
+
+Suggested repo name: `inges-portfolio`
+Suggested owner: `ingestrydom8-droid` (your GitHub username)
+
+Quick deploy — Static Site on Render
+1. Create a repository named `inges-portfolio` and push these files to `main`.
+2. Log in to Render → New → Static Site.
+3. Connect your GitHub repo and select `inges-portfolio` branch `main`.
+4. Set Publish directory to `docs` and create the site.
+5. After deploy, copy the Render URL (e.g., `https://inges-portfolio.onrender.com`) and paste it into your Freelance.com profile: Edit profile → Website or Portfolio → paste URL.
+
+Optional — Deploy webhook handler on Render
+1. In Render → New → Web Service.
+2. Connect the same repo, select branch `main`.
+3. Build command: `npm install`
+4. Start command: `npm start`
+5. Add environment variables in Render for the service:
+   - FREELANCE_WEBHOOK_SECRET — your chosen webhook secret (string)
+   - GITHUB_TOKEN — a GitHub token with `repo:dispatch` (or GitHub App token)
+   - GITHUB_OWNER — `ingestrydom8-droid`
+   - GITHUB_REPO — `inges-portfolio`
+6. Deploy. Render will provide a public endpoint like `https://freelancet-webhook.onrender.com/freelance-webhook`
+7. In Freelance.com, if webhooks are supported, configure the webhook URL to the above and set the shared secret to `FREELANCE_WEBHOOK_SECRET`.
+
+Optional — Publish with GitHub Pages
+- If you prefer GitHub Pages: enable Pages → Source: main branch /docs folder.
+- Or use the included GitHub Action (gh-pages) which publishes docs/ automatically.
+
+Customize
+- Replace `your-email@example.com` in `docs/index.html` and `docs/case-study-1.html` with your real email.
+- Replace placeholder images with screenshots of real work (store images in `docs/assets/`).
+- Edit copy and portfolio items to reflect real projects and metrics.
+
+Security notes
+- Never commit real tokens. Use Render environment variables or GitHub Secrets.
+- Use a fine-grained PAT or GitHub App token for `GITHUB_TOKEN`.
+- Use `FREELANCE_WEBHOOK_SECRET` and verify signature in production.
+
+If you want, I can:
+- Replace the email & exact Freelance profile copy (paste the exact contact email).
+- Replace placeholders with real images if you provide URLs or uploads.
+- Walk you through the Render UI steps and exact values to paste (I can give a checklist).
+- Create more case studies (I can scaffold up to 3 pages).
+
+Thanks — tell me which customizations you want next and I’ll update the files.
